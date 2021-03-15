@@ -25,14 +25,6 @@ module ledDisplay(
     input onOff,
     output [11:0] led
     );
-    
-//    initial begin
-//        led = 12'b0;
-//    end
-    
-//    always @ (sample) begin
-//        led <= (onOff == 1) ? sample : 12'b0;
-//    end
   
     assign led = (onOff == 1) ? sample : 12'b0;
     
