@@ -66,6 +66,7 @@ module Top_Student (
     Audio_Capture capture(clock, clk20kHz, J_MIC3_Pin3, J_MIC3_Pin1, J_MIC3_Pin4, mic_in);
     assign led = (sw == 1) ? mic_in : 12'b0;
     assign oled_data = {oled_data[15:11], mic_in[11:6], oled_data[4:0]};
+   // oled_data = {5'b00000, mic_in[11:6], 5'b00000};
     
     Oled_Display dut(clk, pb_out, frame_begin, sending_pixels, sample_pixel, pixel_index, oled_data, cs, sdin, sclk, d_cn, resn, vccen, pmoden,teststate);
     
