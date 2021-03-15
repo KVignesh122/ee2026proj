@@ -16,15 +16,17 @@
 
 
 module Top_Student (
-//    input  J_MIC3_Pin3,   // Connect from this signal to Audio_Capture.v
-//    output J_MIC3_Pin1,   // Connect to this signal from Audio_Capture.v
-//    output J_MIC3_Pin4,    // Connect to this signal from Audio_Capture.v
+    input  J_MIC3_Pin3,   // Connect from this signal to Audio_Capture.v
     input CLOCK, 
     input btnC,
-    output [7:0]JB
+    input sw,
+    output [7:0]JB,
+    output J_MIC3_Pin1,   // Connect to this signal from Audio_Capture.v
+    output J_MIC3_Pin4,    // Connect to this signal from Audio_Capture.v
+    output [11:0] led
 );
 
-  reg [16:0] oled_data = 16'h07E0;
+    reg [15:0] oled_data;
   wire teststate; 
   wire clk;
   wire pb_out;
@@ -40,6 +42,8 @@ module Top_Student (
   wire resn;
   wire vccen;
   wire pmoden;
+    wire [11:0] mic_in;
+    wire clk20kHz;
   
   assign JB[0] = cs;
   assign JB[1] = sdin;
@@ -49,9 +53,22 @@ module Top_Student (
   assign JB[5] = resn;
   assign JB[6] = vccen;
   assign JB[7] = pmoden;
+    
+    initial begin
+        oled_data = 16'h07E0;
+    end
   
   clk6p25m dut1(CLOCK,clk);
+    clk20k clk1(clock, clk20kHz);
+    
   debounce dut2(btnC, CLOCK, pb_out);
-  Oled_Display dut(clk, pb_out, frame_begin, sending_pixels, sample_pixel, pixel_index, oled_data, cs, sdin, sclk, d_cn, resn, vccen, pmoden,teststate);
+  
+    Audio_Capture capture(clock, clk20kHz, J_MIC3_Pin3, J_MIC3_Pin1, J_MIC3_Pin4, mic_in);
+    assign led = (sw == 1) ? mic_in : 12'b0;
+    assign oled_data = {oled_data[15:11], mic_in[11:6], oled_data[4:0]};
+    
+    Oled_Display dut(clk, pb_out, frame_begin, sending_pixels, sample_pixel, pixel_index, oled_data, cs, sdin, sclk, d_cn, resn, vccen, pmoden,teststate);
+    
+    
 
 endmodule
