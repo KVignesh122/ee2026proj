@@ -1,0 +1,19 @@
+# Vivado work directories and generated files
+.Xil/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.jou
+*.log
+*.bit
+*.wdb
+xsim.dir/
+
+# Local builds and simulations
+build/
+*.vvp
+*.vcd
+.DS_Store
